@@ -14,7 +14,7 @@ Aplikasi berbasis web untuk melakukan clustering dan pemetaan desa berdasarkan d
    ```
    http://localhost/phpmyadmin
    ```
-4. Import file database **dashboardmeans.sql**.
+4. Import file database **streamlit_db.sql**.
 5. Setelah proses import selesai, buka browser kemudian akses:
    ```
    http://localhost/DASHBOARDMEANSV2
