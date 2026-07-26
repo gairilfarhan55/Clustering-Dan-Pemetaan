@@ -1,0 +1,1239 @@
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+        background: #f5f5f5;
+        color: #1a1a1a;
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOPBAR */
+    .topbar {
+        width: 100%;
+        height: 48px;
+        background: #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        border-bottom: 1px solid #333;
+        z-index: 1000;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo h2 {
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .nav-menu {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-menu li {
+        position: relative;
+    }
+
+    .nav-menu li a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 14px 0;
+        position: relative;
+        transition: all 0.2s ease;
+        display: inline-block;
+    }
+
+    .nav-menu li a:hover,
+    .nav-menu li a.active {
+        color: #fff;
+    }
+
+    .nav-menu li a.active {
+        font-weight: 600;
+    }
+
+    .nav-menu li a.active::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 8px;
+        width: 20px;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+    }
+
+    .logout-btn a {
+        color: #1a1a1a;
+        background: #fff;
+        text-decoration: none;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        transition: all 0.2s ease;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .logout-btn a:hover {
+        background: #333;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    /* CONTENT */
+    .main-content {
+        height: calc(100vh - 48px);
+        margin-top: 48px;
+        padding: 11px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* CARD */
+    .card {
+        background: #1a1a1a;
+        border-radius: 12px;
+        border: none;
+        padding: 22px 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h1 {
+        font-size: 20px;
+        color: #fff;
+        margin-bottom: 4px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .card p {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    /* DASHBOARD */
+    .dashboard-layout {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 12px;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* LEFT PANEL */
+    .left-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: 100%;
+        overflow: visible;
+        padding: 2px 0;
+    }
+
+    /* STAT CARD */
+    .stat-card {
+        flex: 1;
+        padding: 10px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-radius: 12px;
+        transition: all 0.25s ease;
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        cursor: pointer;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        position: relative;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        border-color: #1a1a1a;
+        z-index: 5;
+    }
+
+    .stat-icon i {
+        font-size: 28px;
+        line-height: 1;
+        color: #1a1a1a;
+        margin-bottom: 6px;
+    }
+
+    .stat-card h3 {
+        font-size: 18px;
+        font-weight: 800;
+        margin: 4px 0 2px;
+        line-height: 1.2;
+        color: #1a1a1a;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+        color: #666;
+        line-height: 1.3;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    /* DATA PANEL */
+    .data-panel {
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid #e8e8e8;
+        padding: 12px 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .data-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .data-header h2 {
+        font-size: 18px;
+        color: #1a1a1a;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+    }
+
+    .data-header h2::before {
+        content: "";
+        display: inline-block;
+        width: 3px;
+        height: 16px;
+        background: #1a1a1a;
+        border-radius: 2px;
+    }
+
+    #searchDesa {
+        width: 200px;
+        height: 32px;
+        padding: 0 12px;
+        border: 1px solid #d9d9d9;
+        border-radius: 8px;
+        font-size: 12px;
+        outline: none;
+        background: #fff;
+        color: #1a1a1a;
+    }
+
+    #searchDesa:focus {
+        border-color: #1a1a1a;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+    }
+
+    /* TABLE WRAPPER */
+    .table-wrapper {
+        flex: 1;
+        min-height: 0;
+        overflow-x: auto;
+        overflow-y: auto;
+        border-radius: 8px;
+        border: 1px solid #f0f0f0;
+        background: #fff;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* SCROLLBAR */
+    .table-wrapper::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-track {
+        background: #f0f0f0;
+        border-radius: 10px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb {
+        background: #bbb;
+        border-radius: 10px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb:hover {
+        background: #1a1a1a;
+    }
+
+    /* TABLE */
+    table {
+        width: max-content;
+        min-width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+    }
+
+    /* HEADER TABLE */
+    table th {
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 700;
+        color: #333;
+        background: linear-gradient(to bottom, #ffffff, #f1f1f1);
+        border-bottom: 1px solid #ddd;
+        border-right: 1px solid #e5e5e5;
+        white-space: nowrap;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    table th:last-child {
+        border-right: none;
+    }
+
+    table td {
+        padding: 8px 12px;
+        font-size: 12px;
+        color: #333;
+        border-bottom: 1px solid #f0f0f0;
+        border-right: 1px solid #f5f5f5;
+        white-space: nowrap;
+        transition: background 0.2s ease;
+    }
+
+    table td:last-child {
+        border-right: none;
+    }
+
+    table tbody tr:nth-child(even) td {
+        background: #fafafa;
+    }
+
+    table tbody tr:hover td {
+        background: #f5f5f5;
+        color: #1a1a1a;
+    }
+
+    table th:first-child,
+    table td:first-child {
+        min-width: 45px;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    /* NEXT BUTTON */
+    .next-btn {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+        background: #1a1a1a;
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        text-decoration: none;
+        transition: all 0.35s ease;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .next-btn:hover {
+        width: 180px;
+        background: #333;
+    }
+
+    .next-btn .arrow {
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .next-btn .text {
+        color: #fff;
+        font-size: 12px;
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        margin-right: 12px;
+    }
+
+    .next-btn:hover .text {
+        opacity: 1;
+    }
+    /* CRUD MENU */
+    .crud-menu {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .crud-card {
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        border-radius: 12px;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #1a1a1a;
+        transition: all 0.25s ease;
+    }
+
+    .crud-card:hover {
+        transform: translateY(-2px);
+        border-color: #1a1a1a;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .crud-card i {
+        width: 42px;
+        height: 42px;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .crud-card h3 {
+        font-size: 15px;
+        margin: 0;
+        color: #1a1a1a;
+    }
+
+    .crud-card p {
+        font-size: 12px;
+        margin: 2px 0 0;
+        color: #666;
+    }
+
+    /* ALERT */
+    .alert {
+        padding: 10px 14px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    /* FORM CRUD */
+    .crud-panel {
+        overflow-y: auto;
+    }
+
+    .form-crud {
+        width: 100%;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .form-group.full {
+        margin-bottom: 12px;
+    }
+
+    .form-group label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #333;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid #d9d9d9;
+        border-radius: 8px;
+        font-size: 12px;
+        outline: none;
+        background: #fff;
+        color: #1a1a1a;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: #1a1a1a;
+        box-shadow: 0 0 0 2px rgba(0,0,0,0.05);
+    }
+
+    .form-action {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        border: none;
+        text-decoration: none;
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-primary {
+        background: #1a1a1a;
+        color: #fff;
+    }
+
+    .btn-secondary {
+        background: #f0f0f0;
+        color: #1a1a1a;
+    }
+
+    .btn-primary:hover {
+        background: #333;
+    }
+
+    .btn-secondary:hover {
+        background: #e0e0e0;
+    }
+
+
+    /* BUTTON TABLE */
+    .action-buttons {
+        display: flex;
+        gap: 6px;
+    }
+
+    .btn-sm {
+        padding: 5px 9px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .btn-edit {
+        background: #ffc107;
+        color: #1a1a1a;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: #fff;
+    }
+
+    .btn-edit:hover,
+    .btn-delete:hover {
+        opacity: 0.85;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+        .crud-menu {
+            grid-template-columns: 1fr;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    /* MENU CRUD BARU */
+    .left-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .menu-card {
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        border-radius: 14px;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        min-height: 95px;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-2px);
+        border-color: #1a1a1a;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .menu-info {
+        flex: 1;
+    }
+
+    .menu-info h3 {
+        font-size: 16px;
+        font-weight: 800;
+        color: #1a1a1a;
+        margin-bottom: 4px;
+        line-height: 1.2;
+    }
+
+    .menu-info p {
+        font-size: 12px;
+        color: #666;
+        line-height: 1.4;
+    }
+
+    .menu-icon {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        background: #1a1a1a;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .menu-icon i {
+        color: #fff;
+        font-size: 22px;
+    }
+    .menu-card {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+    }
+
+    .menu-card .menu-icon {
+        order: 2 !important;
+        margin-left: 16px !important;
+    }
+
+    .menu-card .menu-info {
+        order: 1 !important;
+    }
+    .form-action-inline {
+    justify-content: flex-end;
+    }
+
+    .form-action-inline .form-action {
+        margin-top: 0;
+        display: flex;
+        gap: 8px;
+    }
+
+    .form-action-inline .btn-primary,
+    .form-action-inline .btn-secondary {
+        height: 36px;
+    }
+    /* BUTTON SEJAJAR FORM */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.button-wrapper {
+    display: flex;
+    gap: 10px;
+    height: 45px;
+}
+
+.btn-full {
+    flex: 1;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+.form-btn {
+    width: 100%;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+}
+.form-btn {
+    width: 100%;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+}
+.var-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.var-checkbox {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.var-checkbox input {
+    width: 16px;
+    height: 16px;
+}
+
+.var-checkbox span {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.var-checkbox small {
+    display: block;
+    color: #666;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.preprocess-info {
+    background: #f8f8f8;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.preprocess-info p {
+    font-size: 12px;
+    color: #333;
+    margin: 0;
+}
+
+.empty-data {
+    height: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 13px;
+    text-align: center;
+}
+
+.btn-info{
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+
+    background: #1a1a1a;
+    color: #fff;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-info:hover{
+    background: #333;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* =====================================================
+   MENU INFORMASI - REFERENSI DARI HALAMAN K-MEANS
+   Dipakai agar tombol Informasi dan popup informasi
+   tampil konsisten seperti halaman K-Means.
+===================================================== */
+
+/* Posisi header + tombol informasi di kanan */
+.data-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+}
+
+.header-action {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    margin-left: auto !important;
+}
+
+.data-header .btn-info,
+.header-action .btn-info {
+    width: auto !important;
+    min-width: 92px !important;
+    height: 32px !important;
+    padding: 0 14px !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+}
+
+/* Tombol Informasi */
+.btn-info {
+    height: 32px;
+    padding: 0 14px;
+
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+
+    background: #1a1a1a;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-info:hover {
+    background: #333333;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Popup Informasi */
+.info-popup,
+#infoPopup,
+#elbowInfoPopup,
+#clusterInfoPopup,
+#convergenceInfoPopup,
+#silhouetteInfoPopup {
+    flex-shrink: 0;
+
+    background: #f8f8f8;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+
+    padding: 10px 12px;
+    margin-bottom: 12px;
+
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.info-popup h3,
+#infoPopup h3,
+#elbowInfoPopup h3,
+#clusterInfoPopup h3,
+#convergenceInfoPopup h3,
+#silhouetteInfoPopup h3 {
+    font-size: 14px;
+    color: #1a1a1a;
+    margin: 0 0 8px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.info-popup p,
+#infoPopup p,
+#elbowInfoPopup p,
+#clusterInfoPopup p,
+#convergenceInfoPopup p,
+#silhouetteInfoPopup p {
+    font-size: 12px;
+    color: #333333;
+    margin: 4px 0;
+    line-height: 1.5;
+}
+
+/* Jika popup diletakkan dekat judul/header */
+.stage-info-popup,
+.elbow-info-popup {
+    margin-top: -4px;
+    margin-bottom: 12px;
+}
+
+/* Judul tahap dengan tombol Informasi seperti K-Means */
+.stage-title-with-action {
+    width: 100%;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+}
+
+.stage-title-with-action span,
+.stage-title-with-action h3,
+.stage-title-with-action h2 {
+    flex: 1;
+    text-align: left;
+}
+
+.stage-title-with-action .btn-info {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+}
+
+/* Versi paksa jika tombol masih pindah ke kiri karena CSS lama */
+.info-title-force-right {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    padding: 11px 122px 11px 12px !important;
+}
+
+.info-title-force-right > span,
+.info-title-force-right > h2,
+.info-title-force-right > h3 {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    line-height: 20px !important;
+}
+
+.info-title-force-right > .btn-info {
+    position: absolute !important;
+    top: 50% !important;
+    right: 10px !important;
+    left: auto !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    min-width: 92px !important;
+    height: 30px !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+}
+
+@media (max-width: 600px) {
+    .data-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    .header-action,
+    .data-header .btn-info,
+    .header-action .btn-info,
+    .stage-title-with-action .btn-info {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+
+    .stage-title-with-action {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    .info-title-force-right {
+        padding: 11px 12px !important;
+    }
+
+    .info-title-force-right > .btn-info {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        margin-top: 8px !important;
+    }
+}
+
+
+/* =====================================================
+   FIX KHUSUS PREPROCESSING - SCROLL TABEL
+   Tambahkan di CSS terpisah agar data bisa digeser
+   ke samping dan di-scroll ke bawah.
+===================================================== */
+
+/* Halaman boleh scroll vertikal */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* Main content tidak boleh memotong isi tabel */
+.main-content {
+    height: calc(100vh - 48px);
+    margin-top: 48px;
+    padding: 11px;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Panel utama tetap fleksibel */
+.data-panel {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Bagian hasil preprocessing dibuat fleksibel */
+#hasilPreprocessing {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header dan popup tidak ikut mengecil */
+.data-header,
+#infoPopup,
+.info-popup {
+    flex-shrink: 0;
+}
+
+/* Wrapper tabel menjadi area scroll */
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    flex: 1;
+    min-height: 280px;
+    max-height: calc(100vh - 260px);
+
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+
+    border-radius: 8px;
+    border: 1px solid #f0f0f0;
+    background: #ffffff;
+
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Scrollbar tabel */
+.table-wrapper::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #bdbdbd;
+    border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #1a1a1a;
+}
+
+/* Tabel harus melebar sesuai jumlah kolom */
+.table-wrapper table,
+#dataTable {
+    width: max-content !important;
+    min-width: 100% !important;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+/* Isi tabel tidak turun ke bawah agar scroll samping muncul */
+.table-wrapper th,
+.table-wrapper td,
+#dataTable th,
+#dataTable td {
+    white-space: nowrap !important;
+}
+
+/* Header tabel tetap terlihat ketika scroll ke bawah */
+.table-wrapper thead th,
+#dataTable thead th {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: linear-gradient(to bottom, #ffffff, #f1f1f1);
+}
+
+/* Kolom nomor tetap di kiri saat scroll samping */
+.table-wrapper th:first-child,
+.table-wrapper td:first-child,
+#dataTable th:first-child,
+#dataTable td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 18;
+    background: #ffffff;
+    min-width: 45px;
+    text-align: center;
+}
+
+/* Header kolom nomor */
+.table-wrapper thead th:first-child,
+#dataTable thead th:first-child {
+    z-index: 25;
+    background: linear-gradient(to bottom, #ffffff, #f1f1f1);
+}
+
+/* Kolom desa tetap di kiri setelah nomor */
+.table-wrapper th:nth-child(2),
+.table-wrapper td:nth-child(2),
+#dataTable th:nth-child(2),
+#dataTable td:nth-child(2) {
+    position: sticky;
+    left: 45px;
+    z-index: 18;
+    background: #ffffff;
+    min-width: 180px;
+}
+
+/* Header kolom desa */
+.table-wrapper thead th:nth-child(2),
+#dataTable thead th:nth-child(2) {
+    z-index: 25;
+    background: linear-gradient(to bottom, #ffffff, #f1f1f1);
+}
+
+/* Warna baris genap tetap jalan walaupun sticky */
+.table-wrapper tbody tr:nth-child(even) td {
+    background: #fafafa;
+}
+
+.table-wrapper tbody tr:nth-child(even) td:first-child,
+.table-wrapper tbody tr:nth-child(even) td:nth-child(2) {
+    background: #fafafa;
+}
+
+.table-wrapper tbody tr:hover td,
+.table-wrapper tbody tr:hover td:first-child,
+.table-wrapper tbody tr:hover td:nth-child(2) {
+    background: #f5f5f5;
+}
+
+/* Supaya header action rapi */
+.header-action {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    margin-left: auto !important;
+}
+
+@media (max-width: 900px) {
+    .table-wrapper {
+        max-height: calc(100vh - 280px);
+    }
+
+    .var-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .table-wrapper {
+        min-height: 300px;
+        max-height: calc(100vh - 320px);
+    }
+
+    .header-action {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    #searchDesa,
+    .btn-info {
+        width: 100% !important;
+    }
+}

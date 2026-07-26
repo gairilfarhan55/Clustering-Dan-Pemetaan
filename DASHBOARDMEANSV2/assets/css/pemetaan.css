@@ -1,0 +1,358 @@
+/* =========================
+   PEMETAAN - STYLE SAMA DENGAN HALAMAN LAIN
+========================= */
+
+.main-content.pemetaan-main-content{
+    height: calc(100vh - 48px) !important;
+    margin-top: 48px !important;
+    padding: 11px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: block !important;
+    background: #f5f5f5 !important;
+}
+
+.main-content.pemetaan-main-content::-webkit-scrollbar{
+    width: 8px;
+}
+
+.main-content.pemetaan-main-content::-webkit-scrollbar-track{
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.main-content.pemetaan-main-content::-webkit-scrollbar-thumb{
+    background: #bbb;
+    border-radius: 10px;
+}
+
+.main-content.pemetaan-main-content::-webkit-scrollbar-thumb:hover{
+    background: #1a1a1a;
+}
+
+/* =========================
+   PANEL PEMETAAN
+========================= */
+
+.pemetaan-panel{
+    height: auto !important;
+    min-height: auto !important;
+    margin-bottom: 12px;
+}
+
+.pemetaan-empty-panel{
+    height: calc(100vh - 70px) !important;
+}
+
+.peta-panel{
+    padding: 16px !important;
+    border-radius: 12px !important;
+}
+
+.pemetaan-summary-grid{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pemetaan-summary-card{
+    min-height: 95px;
+}
+
+.pemetaan-summary-card .menu-icon i{
+    color: inherit;
+}
+
+/* =========================
+   HEADER ACTION
+========================= */
+
+.header-action{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+#searchDesaMap,
+#searchDesa{
+    width: 220px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    font-size: 12px;
+    outline: none;
+    background: #fff;
+    color: #1a1a1a;
+}
+
+#searchDesaMap:focus,
+#searchDesa:focus{
+    border-color: #1a1a1a;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================
+   TOMBOL
+========================= */
+
+.btn-cari-map,
+.btn-clear-map{
+    min-width: 70px !important;
+}
+
+.btn-clear-map{
+    background: #eeeeee !important;
+    color: #1a1a1a !important;
+    border-color: #eeeeee !important;
+}
+
+.btn-clear-map:hover{
+    background: #e0e0e0 !important;
+}
+
+.btn-download-map{
+    border: none;
+    outline: none;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-download-map:hover{
+    background: #1d4ed8;
+}
+
+.btn-download-map:disabled{
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.header-action .btn-info{
+    border: none;
+    outline: none;
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.header-action .btn-info:hover{
+    background: #333333;
+}
+
+/* =========================
+   POPUP INFORMASI
+========================= */
+
+.info-popup{
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.info-popup h3{
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.info-popup p{
+    margin: 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #444444;
+}
+
+/* =========================
+   AREA PETA - DIPERBESAR
+========================= */
+
+.map-scroll-wrapper{
+    width: 100%;
+    height: 760px !important;
+    min-height: 760px !important;
+    overflow: hidden;
+    border: 1px solid #d9d9d9;
+    border-radius: 12px;
+    background: #f8f8f8;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+#map{
+    width: 100% !important;
+    height: 760px !important;
+    min-height: 760px !important;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+/* =========================
+   SCROLLBAR PETA DAN TABEL
+========================= */
+
+.map-scroll-wrapper::-webkit-scrollbar,
+.pemetaan-table-wrapper::-webkit-scrollbar{
+    width: 8px;
+    height: 8px;
+}
+
+.map-scroll-wrapper::-webkit-scrollbar-track,
+.pemetaan-table-wrapper::-webkit-scrollbar-track{
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.map-scroll-wrapper::-webkit-scrollbar-thumb,
+.pemetaan-table-wrapper::-webkit-scrollbar-thumb{
+    background: #bbb;
+    border-radius: 10px;
+}
+
+.map-scroll-wrapper::-webkit-scrollbar-thumb:hover,
+.pemetaan-table-wrapper::-webkit-scrollbar-thumb:hover{
+    background: #1a1a1a;
+}
+
+/* =========================
+   TABEL HASIL CLUSTERING
+========================= */
+
+.pemetaan-table-wrapper{
+    max-height: 430px;
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+}
+
+.badge-cluster{
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* =========================
+   TOOLTIP LEAFLET
+========================= */
+
+.leaflet-tooltip.custom-tooltip{
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 8px 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    font-size: 12px;
+}
+
+/* =========================
+   LEGENDA PETA
+========================= */
+
+.legend-box{
+    background: #ffffff;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #dddddd;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    font-size: 12px;
+    min-width: 180px;
+}
+
+.legend-title{
+    display: block;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.legend-item{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 6px 0;
+}
+
+.legend-color{
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    flex: 0 0 auto;
+    border: 1px solid #999999;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px){
+    .map-scroll-wrapper{
+        height: 680px !important;
+        min-height: 680px !important;
+    }
+
+    #map{
+        height: 680px !important;
+        min-height: 680px !important;
+    }
+}
+
+@media (max-width: 900px){
+    .pemetaan-summary-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .data-header{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-action{
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        margin-left: 0;
+    }
+
+    #searchDesaMap,
+    #searchDesa{
+        width: 100% !important;
+    }
+
+    .btn-cari-map,
+    .btn-clear-map,
+    .btn-download-map,
+    .header-action .btn-info{
+        width: 100% !important;
+    }
+
+    .map-scroll-wrapper{
+        height: 560px !important;
+        min-height: 560px !important;
+    }
+
+    #map{
+        height: 560px !important;
+        min-height: 560px !important;
+    }
+}
